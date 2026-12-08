@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "description": "Strict 6-key schema for extracted textile distributor WhatsApp messages.",
+  "properties": {
+    "item": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lowercase normalized textile/fabric name, or null if omitted.",
+      "title": "Item"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Numeric quantity without units (e.g., 1.5k -> 1500), or null if omitted.",
+      "title": "Quantity"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "enum": [
+            "meters",
+            "kg",
+            "pieces",
+            "rolls",
+            "thaan"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Canonical unit ('meters', 'kg', 'pieces', 'rolls', 'thaan'), or null.",
+      "title": "Unit"
+    },
+    "color": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lowercase color name, or null if omitted.",
+      "title": "Color"
+    },
+    "urgency": {
+      "default": "standard",
+      "description": "'urgent' for immediate/same-day/next-day rush; otherwise 'standard'.",
+      "enum": [
+        "urgent",
+        "standard"
+      ],
+      "title": "Urgency",
+      "type": "string"
+    },
+    "intent": {
+      "description": "Message intent: 'order', 'price_check', 'stock_check', or 'other'.",
+      "enum": [
+        "order",
+        "price_check",
+        "stock_check",
+        "other"
+      ],
+      "title": "Intent",
+      "type": "string"
+    }
+  },
+  "required": [
+    "intent"
+  ],
+  "title": "TextileExtraction",
+  "type": "object"
+}
