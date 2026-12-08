@@ -1,0 +1,146 @@
+[
+  {
+    "id": "msg_181",
+    "family_id": "fam_09",
+    "input_text": "rate batao sky blue wale muslin ka, approx 300 kilo lena hai aaj hi",
+    "target": {
+      "item": "muslin",
+      "quantity": 300,
+      "unit": "kg",
+      "color": "sky blue",
+      "urgency": "urgent",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"muslin\",\n  \"quantity\": 300,\n  \"unit\": \"kg\",\n  \"color\": \"sky blue\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"muslin\", \"quantity\": 300, \"unit\": \"kg\", \"color\": \"blue\", \"urgency\": \"urgent\", \"intent\": \"price_check\"}",
+    "failure_reason": "value_mismatch: color (got='blue', expected='sky blue')"
+  },
+  {
+    "id": "msg_183",
+    "family_id": "fam_09",
+    "input_text": "kitna lagega crimson wale viscose cambric ka, approx 300 m lena hai next week",
+    "target": {
+      "item": "viscose cambric",
+      "quantity": 300,
+      "unit": "meters",
+      "color": "crimson",
+      "urgency": "standard",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"viscose cambric\",\n  \"quantity\": 300,\n  \"unit\": \"meters\",\n  \"color\": \"crimson\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"viscose cambric\", \"quantity\": 300, \"unit\": \"meters\", \"color\": \"crimson\", \"urgency\": \"standard\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: intent (got='order', expected='price_check')"
+  },
+  {
+    "id": "msg_184",
+    "family_id": "fam_09",
+    "input_text": "rate batao sky blue wale satin ka, approx 300 mtr lena hai aaj hi",
+    "target": {
+      "item": "satin",
+      "quantity": 300,
+      "unit": "meters",
+      "color": "sky blue",
+      "urgency": "urgent",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"satin\",\n  \"quantity\": 300,\n  \"unit\": \"meters\",\n  \"color\": \"sky blue\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"satin\", \"quantity\": 300, \"unit\": \"meters\", \"color\": \"blue\", \"urgency\": \"urgent\", \"intent\": \"price_check\"}",
+    "failure_reason": "value_mismatch: color (got='blue', expected='sky blue')"
+  },
+  {
+    "id": "msg_185",
+    "family_id": "fam_09",
+    "input_text": "bhav btao olive green wale satin ka, approx 200 kilo lena hai kal tak",
+    "target": {
+      "item": "satin",
+      "quantity": 200,
+      "unit": "kg",
+      "color": "olive green",
+      "urgency": "urgent",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"satin\",\n  \"quantity\": 200,\n  \"unit\": \"kg\",\n  \"color\": \"olive green\",\n  \"urgency\": \"urgent\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"satin\", \"quantity\": 200, \"unit\": \"kg\", \"color\": \"olive green\", \"urgency\": \"urgent\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: intent (got='order', expected='price_check')"
+  },
+  {
+    "id": "msg_186",
+    "family_id": "fam_09",
+    "input_text": "rate batao Sky Blue wale polycotton ka, approx 200 kgs lena hai aaj hi",
+    "target": {
+      "item": "poly cotton",
+      "quantity": 200,
+      "unit": "kg",
+      "color": "sky blue",
+      "urgency": "urgent",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"polycotton\",\n  \"quantity\": 200,\n  \"unit\": \"kg\",\n  \"color\": \"sky blue\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"poly cotton\", \"quantity\": 200, \"unit\": \"kg\", \"color\": \"blue\", \"urgency\": \"urgent\", \"intent\": \"price_check\"}",
+    "failure_reason": "value_mismatch: color (got='blue', expected='sky blue')"
+  },
+  {
+    "id": "msg_189",
+    "family_id": "fam_09",
+    "input_text": "kitna lagega maroon wale poly-cotton ka, approx 25.5 pcs lena hai next week",
+    "target": {
+      "item": "poly cotton",
+      "quantity": 25.5,
+      "unit": "pieces",
+      "color": "maroon",
+      "urgency": "standard",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"poly-cotton\",\n  \"quantity\": 25.5,\n  \"unit\": \"pieces\",\n  \"color\": \"maroon\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"poly cotton\", \"quantity\": 25.5, \"unit\": \"pieces\", \"color\": \"maroon\", \"urgency\": \"standard\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: intent (got='order', expected='price_check')"
+  },
+  {
+    "id": "msg_190",
+    "family_id": "fam_09",
+    "input_text": "bhav btao black wale Greige Fabric ka, approx 50 meter lena hai is mahine",
+    "target": {
+      "item": "greige fabric",
+      "quantity": 50,
+      "unit": "meters",
+      "color": "black",
+      "urgency": "standard",
+      "intent": "price_check"
+    },
+    "base_output": "```json\n{\n  \"item\": \"greige fabric\",\n  \"quantity\": 50,\n  \"unit\": \"meters\",\n  \"color\": \"black\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"greige fabric\", \"quantity\": 50, \"unit\": \"meters\", \"color\": \"black\", \"urgency\": \"standard\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: intent (got='order', expected='price_check')"
+  },
+  {
+    "id": "msg_191",
+    "family_id": "fam_10",
+    "input_text": "agar mustard yellow rayon avl hai toh 25.5 m bhej dena",
+    "target": {
+      "item": "rayon",
+      "quantity": 25.5,
+      "unit": "meters",
+      "color": "mustard",
+      "urgency": "standard",
+      "intent": "order"
+    },
+    "base_output": "```json\n{\n  \"item\": \"rayon\",\n  \"quantity\": 25.5,\n  \"unit\": \"meters\",\n  \"color\": \"mustard yellow\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"rayon\", \"quantity\": 25.5, \"unit\": \"meters\", \"color\": \"mustard yellow\", \"urgency\": \"standard\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: color (got='mustard yellow', expected='mustard')"
+  },
+  {
+    "id": "msg_196",
+    "family_id": "fam_10",
+    "input_text": "agar Off White jorjet avl hai toh 12.5 kilo nikalwa do aaj hi",
+    "target": {
+      "item": "georgette",
+      "quantity": 12.5,
+      "unit": "kg",
+      "color": "off white",
+      "urgency": "urgent",
+      "intent": "order"
+    },
+    "base_output": "```json\n{\n  \"item\": \"off white\",\n  \"quantity\": 12.5,\n  \"unit\": \"kg\",\n  \"color\": \"white\",\n  \"urgency\": \"standard\",\n  \"intent\": \"order\"\n}\n```",
+    "adapted_output": "{\"item\": \"off white\", \"quantity\": 12500, \"unit\": \"kg\", \"color\": \"off white\", \"urgency\": \"urgent\", \"intent\": \"order\"}",
+    "failure_reason": "value_mismatch: item (got='off white', expected='georgette'); quantity (got=12500, expected=12.5)"
+  }
+]

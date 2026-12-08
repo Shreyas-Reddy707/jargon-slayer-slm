@@ -1,0 +1,53 @@
+{
+  "base": {
+    "prediction_file": "results/base_predictions.jsonl",
+    "total_records": 20,
+    "exact_match_count": 0,
+    "exact_match_pct": 0.0,
+    "valid_json_count": 0,
+    "valid_json_rate_pct": 0.0,
+    "per_field_accuracy_pct": {
+      "item": 0.0,
+      "quantity": 0.0,
+      "unit": 0.0,
+      "color": 0.0,
+      "urgency": 0.0,
+      "intent": 0.0
+    },
+    "avg_latency_ms": 2562.3
+  },
+  "failed_run": {
+    "prediction_file": "results/failed_run_predictions.jsonl",
+    "total_records": 20,
+    "exact_match_count": 0,
+    "exact_match_pct": 0.0,
+    "valid_json_count": 0,
+    "valid_json_rate_pct": 0.0,
+    "per_field_accuracy_pct": {
+      "item": 0.0,
+      "quantity": 0.0,
+      "unit": 0.0,
+      "color": 0.0,
+      "urgency": 0.0,
+      "intent": 0.0
+    },
+    "avg_latency_ms": 2303.59
+  },
+  "final_adapted": {
+    "prediction_file": "results/adapted_predictions.jsonl",
+    "total_records": 20,
+    "exact_match_count": 11,
+    "exact_match_pct": 55.0,
+    "valid_json_count": 20,
+    "valid_json_rate_pct": 100.0,
+    "per_field_accuracy_pct": {
+      "item": 95.0,
+      "quantity": 95.0,
+      "unit": 100.0,
+      "color": 80.0,
+      "urgency": 100.0,
+      "intent": 80.0
+    },
+    "avg_latency_ms": 3383.7
+  }
+}

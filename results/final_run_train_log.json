@@ -1,0 +1,148 @@
+{
+  "run_mode": "final_run",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "train_file": "data/splits/train.jsonl",
+  "num_train_examples": 180,
+  "seed": 42,
+  "trainable_params": 18464768,
+  "total_params": 1562179072,
+  "trainable_pct": 1.182,
+  "hyperparameters": {
+    "name": "final_run",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 0.0002,
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.1,
+    "output_adapter_dir": "adapter/final",
+    "mirror_to_root_adapter": true,
+    "log_file": "results/final_run_train_log.json"
+  },
+  "train_metrics": {
+    "train_runtime": 219.7627,
+    "train_samples_per_second": 2.457,
+    "train_steps_per_second": 0.164,
+    "total_flos": 1938354978078720.0,
+    "train_loss": 0.724049569418033,
+    "entropy": 0.1479806900024414,
+    "mean_token_accuracy": 0.9772598147392273,
+    "num_tokens": 239481.0,
+    "epoch": 3.0
+  },
+  "log_history": [
+    {
+      "loss": 2.4768035888671873,
+      "grad_norm": 1.2521171569824219,
+      "learning_rate": 0.00016,
+      "entropy": 1.795386290550232,
+      "mean_token_accuracy": 0.5762790948152542,
+      "num_tokens": 35518.0,
+      "epoch": 0.4444444444444444,
+      "step": 5
+    },
+    {
+      "loss": 1.513599967956543,
+      "grad_norm": 1.2815041542053223,
+      "learning_rate": 0.00019189578116202307,
+      "entropy": 1.7555841088294983,
+      "mean_token_accuracy": 0.7094731301069259,
+      "num_tokens": 70975.0,
+      "epoch": 0.8888888888888888,
+      "step": 10
+    },
+    {
+      "loss": 0.5441654682159424,
+      "grad_norm": 1.0478129386901855,
+      "learning_rate": 0.0001612105982547663,
+      "entropy": 0.6265530849204344,
+      "mean_token_accuracy": 0.9008683807709638,
+      "num_tokens": 101059.0,
+      "epoch": 1.2666666666666666,
+      "step": 15
+    },
+    {
+      "loss": 0.18967318534851074,
+      "grad_norm": 0.26608550548553467,
+      "learning_rate": 0.00011514277775045768,
+      "entropy": 0.23254830986261368,
+      "mean_token_accuracy": 0.9698236495256424,
+      "num_tokens": 136544.0,
+      "epoch": 1.7111111111111112,
+      "step": 20
+    },
+    {
+      "loss": 0.16638585329055786,
+      "grad_norm": 0.1785842627286911,
+      "learning_rate": 6.526947471551798e-05,
+      "entropy": 0.18427369787412531,
+      "mean_token_accuracy": 0.9732935078003827,
+      "num_tokens": 166745.0,
+      "epoch": 2.088888888888889,
+      "step": 25
+    },
+    {
+      "loss": 0.1519558072090149,
+      "grad_norm": 0.1702650785446167,
+      "learning_rate": 2.4124187730720917e-05,
+      "entropy": 0.17083573415875436,
+      "mean_token_accuracy": 0.974340382218361,
+      "num_tokens": 202206.0,
+      "epoch": 2.533333333333333,
+      "step": 30
+    },
+    {
+      "loss": 0.14325463771820068,
+      "grad_norm": 0.18919789791107178,
+      "learning_rate": 2.0470058747505516e-06,
+      "entropy": 0.16127225160598754,
+      "mean_token_accuracy": 0.9752912640571594,
+      "num_tokens": 237718.0,
+      "epoch": 2.977777777777778,
+      "step": 35
+    },
+    {
+      "train_runtime": 219.7627,
+      "train_samples_per_second": 2.457,
+      "train_steps_per_second": 0.164,
+      "total_flos": 1938354978078720.0,
+      "train_loss": 0.724049569418033,
+      "entropy": 0.1479806900024414,
+      "mean_token_accuracy": 0.9772598147392273,
+      "num_tokens": 239481.0,
+      "epoch": 3.0,
+      "step": 36
+    }
+  ],
+  "mirrored_root_adapter_files": [
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "chat_template.jinja",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "datasets": "5.0.1",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56
+  }
+}

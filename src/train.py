@@ -211,7 +211,23 @@ def train(model_id: str, train_file: Path, preset: RunPreset, seed: int = SEED) 
     elif "max_length" in sft_sig:
         sft_kwargs["max_length"] = 512
 
+    
+    # Dynamic parameter alignment for SFTConfig
+    import inspect as _inspect
+    from trl import SFTConfig
+    sig = _inspect.signature(SFTConfig.__init__)
+    valid_params = sig.parameters.keys()
+    
+    # Map or remove invalid arguments
+    if 'warmup_ratio' not in valid_params:
+        ratio = sft_kwargs.pop('warmup_ratio', 0.0)
+        if 'warmup_steps' in valid_params and ratio > 0:
+            sft_kwargs['warmup_steps'] = 5  # default steps replacement for warmups
+        elif 'warmup_steps' in valid_params:
+            sft_kwargs['warmup_steps'] = 0
+            
     sft_config = SFTConfig(**sft_kwargs)
+
 
     trainer_sig = inspect.signature(SFTTrainer.__init__).parameters
     trainer_kwargs: dict[str, Any] = {

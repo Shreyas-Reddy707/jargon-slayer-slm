@@ -1,0 +1,85 @@
+{
+  "run_mode": "failed_run",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "train_file": "data/splits/train.jsonl",
+  "num_train_examples": 180,
+  "seed": 42,
+  "trainable_params": 344064,
+  "total_params": 1544058368,
+  "trainable_pct": 0.0223,
+  "hyperparameters": {
+    "name": "failed_run",
+    "lora_r": 4,
+    "lora_alpha": 8,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj"
+    ],
+    "learning_rate": 1e-05,
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "lr_scheduler_type": "linear",
+    "warmup_ratio": 0.0,
+    "output_adapter_dir": "adapter/failed_run",
+    "mirror_to_root_adapter": false,
+    "log_file": "results/failed_run_train_log.json"
+  },
+  "train_metrics": {
+    "train_runtime": 53.3574,
+    "train_samples_per_second": 3.373,
+    "train_steps_per_second": 0.225,
+    "total_flos": 637275858481152.0,
+    "train_loss": 2.633230368296305,
+    "entropy": 1.7023982524871826,
+    "mean_token_accuracy": 0.5583311796188355,
+    "num_tokens": 79827.0,
+    "epoch": 1.0
+  },
+  "log_history": [
+    {
+      "loss": 2.6338478088378907,
+      "grad_norm": 0.2719404399394989,
+      "learning_rate": 6.666666666666667e-06,
+      "entropy": 1.6992887914180757,
+      "mean_token_accuracy": 0.5592794001102448,
+      "num_tokens": 35518.0,
+      "epoch": 0.4444444444444444,
+      "step": 5
+    },
+    {
+      "loss": 2.6300962448120115,
+      "grad_norm": 0.2750573456287384,
+      "learning_rate": 2.5e-06,
+      "entropy": 1.7005646288394929,
+      "mean_token_accuracy": 0.5596453726291657,
+      "num_tokens": 70975.0,
+      "epoch": 0.8888888888888888,
+      "step": 10
+    },
+    {
+      "train_runtime": 53.3574,
+      "train_samples_per_second": 3.373,
+      "train_steps_per_second": 0.225,
+      "total_flos": 637275858481152.0,
+      "train_loss": 2.633230368296305,
+      "entropy": 1.7023982524871826,
+      "mean_token_accuracy": 0.5583311796188355,
+      "num_tokens": 79827.0,
+      "epoch": 1.0,
+      "step": 12
+    }
+  ],
+  "mirrored_root_adapter_files": [],
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "datasets": "5.0.1",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56
+  }
+}
