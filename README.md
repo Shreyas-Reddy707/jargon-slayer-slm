@@ -2,6 +2,8 @@
 
 Converting noisy Hinglish textile distributor WhatsApp messages into strict, schema-validated JSON records using a fine-tuned Small Language Model (`Qwen/Qwen2.5-1.5B-Instruct` + LoRA).
 
+> **Headline Result (Unseen Test Split, n=20):** **0.0% → 100.0% Valid JSON** | **0.0% → 55.0% Strict Exact Match** | **100.0% `unit` & `urgency` accuracy**
+
 ---
 
 ## Research & Experimentation Log
@@ -9,38 +11,52 @@ Converting noisy Hinglish textile distributor WhatsApp messages into strict, sch
 ### 1. GPU & Stack
 - **Hardware:** Google Colab Tesla T4 GPU (`14.56 GB` VRAM), CUDA `13.0`, `fp16=True`, `bf16=False`, `seed=42`.
 - **Software Versions:** Python `3.13.16`, `torch 2.14.1+cu130`, `transformers 5.24.1`, `peft 0.22.0`, `trl 1.19.0`, `datasets 5.0.1`, `pydantic v2`.
-- **Reproducible CLI Commands:**
-  ```bash
-  # 1. Generate 200 deterministic Hinglish records & export canonical JSON Schema
-  python src/generate_data.py
 
-  # 2. Build template-family isolated train (180) and test (20) splits
-  python src/build_splits.py
+**Reproducible CLI Commands:**
 
-  # 3. Baseline inference (unmodified base model, greedy decoding)
-  python src/infer.py --model_id Qwen/Qwen2.5-1.5B-Instruct --adapter_path None --input_file data/splits/test.jsonl --output_file results/base_predictions.jsonl
+```bash
+# 1. Generate 200 deterministic Hinglish records & export canonical JSON Schema
+python src/generate_data.py
 
-  # 4. Failed Run (under-parameterized LoRA) + inference
-  python src/train.py --run_mode failed_run
-  python src/infer.py --model_id Qwen/Qwen2.5-1.5B-Instruct --adapter_path adapter/failed_run --input_file data/splits/test.jsonl --output_file results/failed_run_predictions.jsonl
+# 2. Build template-family isolated train (180) and test (20) splits
+python src/build_splits.py
 
-  # 5. Final LoRA Run (all 7 linear projections) + inference
-  python src/train.py --run_mode final_run
-  python src/infer.py --model_id Qwen/Qwen2.5-1.5B-Instruct --adapter_path adapter/final --input_file data/splits/test.jsonl --output_file results/adapted_predictions.jsonl
+# 3. Baseline inference (unmodified base model, greedy decoding)
+python src/infer.py \
+  --model_id Qwen/Qwen2.5-1.5B-Instruct \
+  --adapter_path None \
+  --input_file data/splits/test.jsonl \
+  --output_file results/base_predictions.jsonl
 
-  # 6. Strict zero-leniency Exact Match evaluation & error analysis
-  python src/evaluate.py
+# 4. Failed Run (under-parameterized LoRA) + inference
+python src/train.py --run_mode failed_run
+python src/infer.py \
+  --model_id Qwen/Qwen2.5-1.5B-Instruct \
+  --adapter_path adapter/failed_run \
+  --input_file data/splits/test.jsonl \
+  --output_file results/failed_run_predictions.jsonl
 
-  # 7. Side-by-side live demo on an unseen message
-  python src/infer.py --demo_text "bhai 400 mtr navy blue rayon urgent bhej dena"
-  ```
+# 5. Final LoRA Run (all 7 linear projections) + inference
+python src/train.py --run_mode final_run
+python src/infer.py \
+  --model_id Qwen/Qwen2.5-1.5B-Instruct \
+  --adapter_path adapter/final \
+  --input_file data/splits/test.jsonl \
+  --output_file results/adapted_predictions.jsonl
+
+# 6. Strict zero-leniency Exact Match evaluation & error analysis
+python src/evaluate.py
+
+# 7. Side-by-side live demo on an unseen message
+python src/infer.py --demo_text "bhai 400 mtr navy blue rayon urgent bhej dena"
+```
 
 ### 2. Dataset & Leakage Prevention
 - **Deterministic Generation & Canonical Schema:** [`src/generate_data.py`](src/generate_data.py) (`seed=42`) generates 200 noisy Hinglish textile WhatsApp messages into [`data/raw/all_200.jsonl`](data/raw/all_200.jsonl), validated against the canonical 6-key Pydantic v2 schema in [`src/schema.py`](src/schema.py) and [`data/schema.json`](data/schema.json) (`item`, `quantity`, `unit`, `color`, `urgency`, `intent`).
 - **Template-Family Isolation:** [`src/build_splits.py`](src/build_splits.py) enforces zero template-family overlap between splits:
   - [`data/splits/train.jsonl`](data/splits/train.jsonl) (**180 records**): `fam_01`–`fam_08` only (**30** `hand_labeled` human-audited + **150** `synthetic_checked`).
   - [`data/splits/test.jsonl`](data/splits/test.jsonl) (**20 records**): held-out `fam_09`–`fam_10` only (**10** each, all **20** `hand_labeled`).
-- **Human Verification:** All 20 test records and 30 stratified training records were manually inspected and stamped `"verified_by_human": true` via [`src/audit_labels.py`](src/audit_labels.py), verifying shorthand expansion (e.g., `"1kmtr"` -> `quantity: 1000`, `unit: "meters"` in `msg_070`), the `quantity is None -> unit is None` invariant, and urgency keyword rules (`"kal tak"`, `"kl tk"`, `"aaj hi"`, `"urgent"`, `"jaldi"`, `"asap"`, `"turant"`).
+- **Human Verification:** All 20 test records and 30 stratified training records were manually inspected and stamped `"verified_by_human": true` via [`src/audit_labels.py`](src/audit_labels.py), verifying shorthand expansion (e.g., `"1kmtr"` → `quantity: 1000`, `unit: "meters"` in `msg_070`), the `quantity is None -> unit is None` invariant, and urgency keyword rules (`"kal tak"`, `"kl tk"`, `"aaj hi"`, `"urgent"`, `"jaldi"`, `"asap"`, `"turant"`).
 
 ### 3. Model Choice & LoRA Adaptation
 - **Base Checkpoint:** `Qwen/Qwen2.5-1.5B-Instruct` (Apache 2.0 license, `1.54B` parameters), selected for strong Romanized Hindi-English subword tokenization and comfortable `fp16` memory footprint on a 14.56 GB T4 GPU.
@@ -63,9 +79,16 @@ Zero-leniency `json.loads(raw_output.strip())` evaluation on the 20 held-out `fa
 
 **Concrete Error Trace (`msg_181` in [`results/error_analysis.json`](results/error_analysis.json)):**
 - **Input (`fam_09`):** `"rate batao sky blue wale muslin ka, approx 300 kilo lena hai aaj hi"`
-- **Expected Target:** `{"item": "muslin", "quantity": 300, "unit": "kg", "color": "sky blue", "urgency": "urgent", "intent": "price_check"}`
+- **Expected Target:**
+  ```json
+  {"item": "muslin", "quantity": 300, "unit": "kg", "color": "sky blue", "urgency": "urgent", "intent": "price_check"}
+  ```
 - **Base Output:** Wrapped in ```` ```json ```` fences (failing strict JSON parse) and misclassified `"urgency": "standard"` and `"intent": "order"`.
-- **Adapted Output:** `{"item": "muslin", "quantity": 300, "unit": "kg", "color": "blue", "urgency": "urgent", "intent": "price_check"}` — fixed raw JSON formatting, `"urgency": "urgent"`, and `"intent": "price_check"`, but truncated the compound color `"sky blue"` -> `"blue"`.
+- **Adapted Output:**
+  ```json
+  {"item": "muslin", "quantity": 300, "unit": "kg", "color": "blue", "urgency": "urgent", "intent": "price_check"}
+  ```
+  Fixed raw JSON formatting, `"urgency": "urgent"`, and `"intent": "price_check"`, while truncating compound color `"sky blue"` → `"blue"`.
 
 ### 6. AI Assistance Disclosure
 - **AI-Assisted (Gemini):** Boilerplate scaffolding for [`src/schema.py`](src/schema.py), [`src/generate_data.py`](src/generate_data.py), [`src/train.py`](src/train.py), [`src/infer.py`](src/infer.py), [`src/evaluate.py`](src/evaluate.py), [`notebooks/colab_pipeline.ipynb`](notebooks/colab_pipeline.ipynb), and the `trl 1.19.0` `SFTConfig` signature compatibility patch.
